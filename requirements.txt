@@ -1,0 +1,20 @@
+# voiceclf requirements
+# Python 3.9+
+
+# Core (torch and torchaudio versions should match each other)
+torch>=2.3
+torchaudio>=2.3
+numpy>=1.23
+
+# Fast decoding of wav/flac/ogg (recommended; ffmpeg is used if missing)
+soundfile>=0.12
+
+# System dependency (not installable via pip):
+#   ffmpeg on PATH - needed for mp3/m4a/aac/opus/webm/amr when libsndfile
+#   cannot decode them. Install with e.g. `apt install ffmpeg` or `brew install ffmpeg`.
+#
+# GPU training: install the CUDA build of torch/torchaudio that matches your
+# driver, see https://pytorch.org/get-started/locally/
+
+isort
+black
