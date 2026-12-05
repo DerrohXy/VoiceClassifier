@@ -8,7 +8,7 @@ Voice (speaker) classification with PyTorch, designed to sit behind a speech-rec
 - Rejects voices that are not in the database ("unknown speaker").
 - Runs on CPU, one GPU, or several GPUs.
 
-Everything lives in one file, `voiceclf.py`.
+Everything lives in one file, `classifier.py`.
 
 ## Installation
 
@@ -138,7 +138,7 @@ If a model file is overwritten, the next call reloads it automatically.
 ## Updating or extending a model
 
 ```python
-result2 = voiceclf.train(
+result2 = classifier.train(
     new_data,                                  # e.g. new users plus a few clips of existing ones
     output_dir="models", model_name="users_v2",
     pretrained_model="models/users_v1.pt",
@@ -154,7 +154,7 @@ print(result2.new_classes)
 
 ## Audio handling
 
-Every file goes through the same preprocessing in training and inference (`voiceclf.load_audio`):
+Every file goes through the same preprocessing in training and inference (`classifier.load_audio`):
 
 1. Decode with soundfile, then torchaudio, then ffmpeg (first one that works).
 2. Mix to mono, resample to 16 kHz, remove DC offset, peak-normalise.
@@ -176,12 +176,12 @@ Variable lengths are handled by the model itself: training uses random fixed-len
 ## Command line
 
 ```bash
-python voiceclf.py devices
-python voiceclf.py train --data-dir voices/ --out models --name users_v1 --epochs 30
-python voiceclf.py train --manifest data.json --cpu          # manifest = {"user": ["path", ...]}
-python voiceclf.py train --data-dir new_voices/ --pretrained models/users_v1.pt --name users_v2
-python voiceclf.py classify --model models/users_v1.pt a.wav b.mp3 --min-similarity 0.5
-python voiceclf.py info --model models/users_v1.pt
+python classifier.py devices
+python classifier.py train --data-dir voices/ --out models --name users_v1 --epochs 30
+python classifier.py train --manifest data.json --cpu          # manifest = {"user": ["path", ...]}
+python classifier.py train --data-dir new_voices/ --pretrained models/users_v1.pt --name users_v2
+python classifier.py classify --model models/users_v1.pt a.wav b.mp3 --min-similarity 0.5
+python classifier.py info --model models/users_v1.pt
 ```
 
 `train` also accepts `--batch-size`, `--lr`, `--gpu-ids` and `--keep-old-classes`; `classify` accepts `--top-k`, `--min-confidence` and `--gpu`.
